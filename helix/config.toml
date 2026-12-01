@@ -18,10 +18,10 @@ ret = ':lsp-workspace-command schelix.evalBlock "%{buffer_name}" %{cursor_line} 
 
 [keys.normal.space.x]
 # "space x": SuperCollider menu (Helix shows the key hints after "space x")
-b = ':lsp-workspace-command schelix.evalBlock "%{buffer_name}" %{cursor_line}'
+a = ':lsp-workspace-command schelix.evalBlock "%{buffer_name}" %{cursor_line}'
 l = ':lsp-workspace-command schelix.evalLine "%{buffer_name}" %{cursor_line}'
 s = ":lsp-workspace-command schelix.stop"
-B = ':lsp-workspace-command schelix.eval "s.boot"'
+b = ':lsp-workspace-command schelix.eval "s.boot"'
 Q = ':lsp-workspace-command schelix.eval "s.quit"'
 m = ':lsp-workspace-command schelix.eval "s.meter"'
 t = ':lsp-workspace-command schelix.eval "s.plotTree"'
