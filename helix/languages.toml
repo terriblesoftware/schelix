@@ -1,0 +1,21 @@
+# schelix: add to ~/.config/helix/languages.toml
+#
+# Two servers work together: sclang-lsp (completion, hover docs, signature help,
+# goto, references, rename, syntax errors) and schelix (evaluation).
+
+[language-server.sclang-lsp]
+command = "sclang-lsp"
+
+[language-server.schelix]
+command = "schelix"
+args = ["lsp"]
+# All optional:
+# config = { port = 57120, timeoutMs = 3000, stateFile = "/path/to/state" }
+
+[[language]]
+name = "supercollider"
+language-servers = ["sclang-lsp", "schelix"]
+# missing from Helix's built-in definition; enables `space C`
+block-comment-tokens = { start = "/*", end = "*/" }
+# sclang-lsp can also format (indent-only); enable when you like it:
+# auto-format = true

@@ -1,0 +1,33 @@
+diff --git a/crates/sclang-lsp/src/workspace.rs b/crates/sclang-lsp/src/workspace.rs
+index 03ca648..c711eb8 100644
+--- a/crates/sclang-lsp/src/workspace.rs
++++ b/crates/sclang-lsp/src/workspace.rs
+@@ -148,6 +148,9 @@ fn platform_roots() -> Vec<PathBuf> {
+     } else {
+         candidates.push("/usr/share/SuperCollider/SCClassLibrary".into());
+         candidates.push("/usr/local/share/SuperCollider/SCClassLibrary".into());
++        // Any other prefix (Nix, Homebrew, /opt, a local build installed with
++        // CMAKE_INSTALL_PREFIX): <prefix>/bin/sclang -> <prefix>/share/...
++        candidates.extend(class_library_beside_sclang());
+         if let Some(home) = &home {
+             candidates.push(home.join(".local/share/SuperCollider/Extensions"));
+             candidates.push(home.join(".local/share/SuperCollider/downloaded-quarks"));
+@@ -157,6 +160,18 @@ fn platform_roots() -> Vec<PathBuf> {
+     candidates
+ }
+ 
++/// `<prefix>/share/SuperCollider/SCClassLibrary` for the `sclang` found on
++/// `PATH`, following symlinks (profiles and wrappers link into the real prefix).
++fn class_library_beside_sclang() -> Option<PathBuf> {
++    let path = std::env::var_os("PATH")?;
++    let sclang = std::env::split_paths(&path)
++        .map(|dir| dir.join("sclang"))
++        .find(|p| p.is_file())?;
++    let real = std::fs::canonicalize(sclang).ok()?;
++    let prefix = real.parent()?.parent()?;
++    Some(prefix.join("share/SuperCollider/SCClassLibrary"))
++}
++
+ /// Where generated help pages are written: the platform's cache directory,
+ /// since they are rebuilt whenever they are opened and nothing is lost if
+ /// they go.

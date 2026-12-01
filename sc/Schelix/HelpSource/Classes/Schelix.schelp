@@ -1,0 +1,67 @@
+TITLE:: Schelix
+summary:: Evaluate code sent by an editor (Helix) over OSC
+categories:: Frontends
+related:: Classes/OSCdef, Classes/CmdPeriod
+
+DESCRIPTION::
+Schelix lets the code::schelix:: language server (used from the Helix editor)
+evaluate code in this interpreter. It starts automatically at startup and
+listens for OSC on code::NetAddr.langPort::. Only messages from 127.0.0.1 that
+carry the session token are accepted. The port and token are written to
+code::~/.local/state/schelix/state:: (or code::$XDG_STATE_HOME/schelix/state::),
+which is removed again when this interpreter quits.
+
+If several interpreters run (say SCIDE's and one in a terminal), the editor
+talks to the one started last.
+
+This interpreter's output is the post window: results, errors and server
+messages all appear here.
+
+Each evaluation is deferred to the AppClock, so GUI code (code::s.meter::,
+code::s.plotTree::, windows) works. code::thisProcess.nowExecutingPath:: is
+set to the evaluated file, so code::"x.wav".resolveRelative:: behaves like in
+SCIDE.
+
+CLASSMETHODS::
+
+METHOD:: start
+Register the OSC responders and write the state file. Called at startup when
+link::#*autoStart:: is true (the default). The responders survive Cmd-. (they
+are permanent).
+
+METHOD:: stop
+Remove the responders and the state file.
+
+METHOD:: autoStart
+If false (set it in code::startup.scd::), Schelix does not start by itself.
+
+METHOD:: verbose
+Warn about rejected messages.
+
+METHOD:: maxResultLength
+Results sent back to the editor are cut to this many bytes (default 500). The
+post window always shows the whole result.
+
+METHOD:: running
+True after link::#*start::.
+
+METHOD:: version
+The protocol version.
+
+METHOD:: stateDir
+Directory of the state file.
+
+METHOD:: token
+The current session token.
+
+METHOD:: statePath
+Path of the state file.
+
+EXAMPLES::
+
+code::
+// in startup.scd, to start it yourself:
+Schelix.autoStart = false;
+// ...later
+Schelix.start;
+::
