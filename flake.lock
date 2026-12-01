@@ -46,16 +46,16 @@
     "sclang-lsp-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1791010433,
-        "narHash": "sha256-MkN/jetFj36dCp29n0GCk4R3poU6osOG7Dr01LiQ04Q=",
-        "owner": "jamiehodge",
+        "lastModified": 1796153078,
+        "narHash": "sha256-9guz6zZui426wgLkwQOz0k/TATm186cOnPiThmxJ5f8=",
+        "owner": "terriblesoftware",
         "repo": "sclang-lsp",
-        "rev": "723cfc6b4e83d6ef3fe9a17391c51264a835b734",
+        "rev": "be3091d78db9ac2baff8fe17f491a3a24601bb41",
         "type": "github"
       },
       "original": {
-        "owner": "jamiehodge",
-        "ref": "v0.13.0",
+        "owner": "terriblesoftware",
+        "ref": "completion-word-matching",
         "repo": "sclang-lsp",
         "type": "github"
       }

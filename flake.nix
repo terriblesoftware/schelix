@@ -8,8 +8,10 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # 0.13.0 plus better completion matching, until jamiehodge/sclang-lsp#2
+    # is merged: then back to "github:jamiehodge/sclang-lsp/<release>"
     sclang-lsp-src = {
-      url = "github:jamiehodge/sclang-lsp/v0.13.0";
+      url = "github:terriblesoftware/sclang-lsp/completion-word-matching";
       flake = false;
     };
   };
@@ -44,7 +46,7 @@
 
           sclang-lsp = latestRustPlatform.buildRustPackage {
             pname = "sclang-lsp";
-            version = "0.13.0";
+            version = "0.13.0-unstable";
             src = sclang-lsp-src;
             cargoLock.lockFile = "${sclang-lsp-src}/Cargo.lock";
             # finds the class library of the `sclang` on PATH (Nix store, Homebrew, /opt)

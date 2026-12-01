@@ -61,8 +61,12 @@ There are four steps:
 
 ### 1. Install `schelix` and `sclang-lsp`
 
-**With Nix (flakes).** The flake builds `schelix`, and `sclang-lsp` with a
-small patch so it finds SuperCollider's class library in the Nix store.
+**With Nix (flakes).** The flake builds `schelix` and `sclang-lsp`, with a
+small patch so sclang-lsp finds SuperCollider's class library in the Nix
+store. Until [jamiehodge/sclang-lsp#2](https://github.com/jamiehodge/sclang-lsp/pull/2)
+is merged, the flake builds sclang-lsp from a fork that includes it: completion
+then ignores case and matches words inside names, so `lowpass` finds
+`BLowPass4`.
 
 To try it, or for a one-off install:
 
